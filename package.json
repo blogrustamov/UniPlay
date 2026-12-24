@@ -14,9 +14,9 @@
     "start": "electron .",
     "dev": "electron . --dev",
     "icons": "node scripts/generate-icons.js",
-    "build:win": "electron-builder --win",
-    "build:win:dir": "electron-builder --win dir",
-    "build:mac": "node scripts/prepare-mac-universal.js && electron-builder --mac",
+    "build:win": "electron-builder --win --publish never",
+    "build:win:dir": "electron-builder --win dir --publish never",
+    "build:mac": "node scripts/prepare-mac-universal.js && electron-builder --mac --publish never",
     "test:media": "node scripts/test-media-engine.js"
   },
   "dependencies": {
