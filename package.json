@@ -91,6 +91,7 @@
       "hardenedRuntime": false,
       "gatekeeperAssess": false,
       "identity": null,
+      "x64ArchFiles": "**/ffprobe*",
       "artifactName": "UniPlay-macOS.${ext}"
     },
     "dmg": {

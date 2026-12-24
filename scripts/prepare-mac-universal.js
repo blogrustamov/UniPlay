@@ -47,13 +47,20 @@ try {
   const probeUniv = path.join(tmpDir, 'ffprobe-universal');
 
   if (fs.existsSync(probeArm64) && fs.existsSync(probeX64)) {
-    execFileSync('lipo', ['-create', probeArm64, probeX64, '-output', probeUniv], { stdio: 'inherit' });
-    fs.chmodSync(probeUniv, 0o755);
-    fs.copyFileSync(probeUniv, probeArm64);
-    fs.copyFileSync(probeUniv, probeX64);
-    fs.chmodSync(probeArm64, 0o755);
-    fs.chmodSync(probeX64, 0o755);
-    execFileSync('lipo', ['-info', probeArm64], { stdio: 'inherit' });
+    const archA = execFileSync('lipo', ['-archs', probeArm64], { encoding: 'utf8' }).trim();
+    const archB = execFileSync('lipo', ['-archs', probeX64], { encoding: 'utf8' }).trim();
+    console.log(`ffprobe archs -> arm64 slot: [${archA}], x64 slot: [${archB}]`);
+    if (archA !== archB && !archA.includes(archB) && !archB.includes(archA)) {
+      execFileSync('lipo', ['-create', probeArm64, probeX64, '-output', probeUniv], { stdio: 'inherit' });
+      fs.chmodSync(probeUniv, 0o755);
+      fs.copyFileSync(probeUniv, probeArm64);
+      fs.copyFileSync(probeUniv, probeX64);
+      fs.chmodSync(probeArm64, 0o755);
+      fs.chmodSync(probeX64, 0o755);
+      execFileSync('lipo', ['-info', probeArm64], { stdio: 'inherit' });
+    } else {
+      console.log('ffprobe binaries already share architecture; skipping lipo merge.');
+    }
   }
 
   // Remove non-macOS binaries from ffprobe-static to keep Universal DMG clean and slim
