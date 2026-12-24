@@ -1,0 +1,438 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>UniPlay</title>
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <div id="app" class="app-shell">
+    <!-- Minimalist Obsidian Titlebar -->
+    <header id="titlebar" class="titlebar">
+      <div class="titlebar-left">
+        <div class="brand">
+          <img src="./assets/logo.png" alt="UniPlay" class="brand-logo-img" />
+          <span class="brand-name">UniPlay</span>
+        </div>
+        <span class="tb-divider"></span>
+        <div class="titlebar-actions no-drag">
+          <button id="btnOpenFiles" class="tb-btn" data-i18n-title="openFiles">
+            <svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 5v14M5 12h14"/></svg>
+            <span data-i18n="openFiles">Fayl ochish</span>
+          </button>
+          <button id="btnOpenFolder" class="tb-btn" data-i18n-title="openFolder">
+            <svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"/></svg>
+            <span data-i18n="openFolder">Papka ochish</span>
+          </button>
+        </div>
+      </div>
+
+      <div class="titlebar-center">
+        <span id="currentTitle" class="current-title">UniPlay</span>
+        <span id="currentBadge" class="format-badge hidden"></span>
+      </div>
+
+      <div class="titlebar-right no-drag">
+        <button id="btnLang" class="tb-icon-btn lang-btn" title="Language">UZ</button>
+        <button id="btnPin" class="tb-icon-btn" data-i18n-title="pinWindow">
+          <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 17v5"/><path d="M9 10.76a2 2 0 0 1-1.11 1.79l-1.78.9A2 2 0 0 0 5 15.24V16a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1v-.76a2 2 0 0 0-1.11-1.79l-1.78-.9A2 2 0 0 1 15 10.76V7a1 1 0 0 1 1-1 2 2 0 0 0 0-4H8a2 2 0 0 0 0 4 1 1 0 0 1 1 1z"/></svg>
+        </button>
+        <button id="btnInfo" class="tb-icon-btn" data-i18n-title="mediaInfo">
+          <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/></svg>
+        </button>
+        <button id="btnShortcuts" class="tb-icon-btn" data-i18n-title="shortcuts">
+          <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="2" y="6" width="20" height="12" rx="2"/><path d="M6 10h.01M10 10h.01M14 10h.01M18 10h.01M8 14h8"/></svg>
+        </button>
+        <button id="btnTogglePlaylist" class="tb-icon-btn active" data-i18n-title="playlist">
+          <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="4" width="18" height="16" rx="2"/><line x1="15" y1="4" x2="15" y2="20"/></svg>
+        </button>
+
+        <div id="winControls" class="win-controls">
+          <button id="btnMin" class="win-btn" title="Minimize">
+            <svg viewBox="0 0 12 12" width="10" height="10"><rect y="5.5" width="12" height="1" fill="currentColor"/></svg>
+          </button>
+          <button id="btnMax" class="win-btn" title="Maximize">
+            <svg viewBox="0 0 12 12" width="10" height="10"><rect x="1.5" y="1.5" width="9" height="9" fill="none" stroke="currentColor" stroke-width="1.2"/></svg>
+          </button>
+          <button id="btnClose" class="win-btn close" title="Close">
+            <svg viewBox="0 0 12 12" width="10" height="10"><path d="M2 2l8 8M10 2l-8 8" stroke="currentColor" stroke-width="1.25"/></svg>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <!-- Main Content Body -->
+    <div class="workspace">
+      <main id="stage" class="stage">
+        <!-- Minimalist Welcome / Start View -->
+        <section id="welcomeView" class="view welcome-view">
+          <div class="welcome-card">
+            <img src="./assets/logo.png" alt="UniPlay" class="welcome-logo" />
+            <h1 data-i18n="dropTitle">Istalgan video, rasm yoki musiqani oching</h1>
+            <p data-i18n="dropSubtitle">Fayl yoki papkani shu yerga sudrab tashlang yohud pastdagi tugmani bosing</p>
+
+            <div class="welcome-btns">
+              <button id="welcomeOpenFiles" class="primary-btn">
+                <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 5v14M5 12h14"/></svg>
+                <span data-i18n="openFiles">Fayl ochish</span>
+              </button>
+              <button id="welcomeOpenFolder" class="secondary-btn">
+                <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"/></svg>
+                <span data-i18n="openFolder">Papka ochish</span>
+              </button>
+            </div>
+
+            <div class="format-caption">
+              <span>MP4 · MKV · AVI · MOV · WMV</span>
+              <span class="dot">·</span>
+              <span>HEIC · RAW · PNG · JPG · PSD</span>
+              <span class="dot">·</span>
+              <span>FLAC · MP3 · WAV · WMA · AIFF</span>
+            </div>
+          </div>
+        </section>
+
+        <!-- Video Player View -->
+        <section id="videoView" class="view video-view hidden">
+          <div id="videoContainer" class="video-container">
+            <video id="videoEl" crossorigin="anonymous" playsinline></video>
+            <div id="videoCenterFlash" class="center-flash hidden"></div>
+          </div>
+
+          <!-- Floating Cinema Obsidian HUD -->
+          <div id="videoHud" class="media-hud">
+            <div class="seek-row">
+              <span id="vTimeCur" class="time-label">0:00</span>
+              <div id="vSeekWrap" class="seek-wrap">
+                <div class="seek-track">
+                  <div id="vSeekFill" class="seek-fill"></div>
+                </div>
+                <input id="vSeek" type="range" min="0" max="1000" value="0" step="1" class="seek-input" />
+                <div id="vSeekTooltip" class="seek-tooltip hidden">0:00</div>
+              </div>
+              <span id="vTimeDur" class="time-label">0:00</span>
+            </div>
+
+            <div class="controls-row">
+              <div class="controls-left">
+                <button id="vPrev" class="ctrl-btn" title="Prev">
+                  <svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor"><path d="M6 6h2v12H6zm3.5 6l8.5 6V6z"/></svg>
+                </button>
+                <button id="vPlay" class="ctrl-btn play-main" title="Play/Pause">
+                  <svg id="vPlayIcon" viewBox="0 0 24 24" width="17" height="17" fill="currentColor"><path d="M8 5v14l11-7z"/></svg>
+                </button>
+                <button id="vNext" class="ctrl-btn" title="Next">
+                  <svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor"><path d="M6 18l8.5-6L6 6v12zM16 6v12h2V6h-2z"/></svg>
+                </button>
+
+                <div class="vol-group">
+                  <button id="vMute" class="ctrl-btn" title="Mute">
+                    <svg id="vVolIcon" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14"/></svg>
+                  </button>
+                  <input id="vVol" type="range" min="0" max="200" value="100" class="vol-slider" />
+                  <span id="vVolPct" class="vol-pct">100%</span>
+                </div>
+              </div>
+
+              <div class="controls-right">
+                <div class="popover-anchor">
+                  <button id="vSubBtn" class="ctrl-btn text-btn" data-i18n-title="subtitles">CC</button>
+                  <div id="vSubMenu" class="glass-menu hidden"></div>
+                </div>
+                <div class="popover-anchor">
+                  <button id="vAudioTrackBtn" class="ctrl-btn text-btn hidden" data-i18n-title="audioTrack">AUD</button>
+                  <div id="vAudioTrackMenu" class="glass-menu hidden"></div>
+                </div>
+                <div class="popover-anchor">
+                  <button id="vSpeedBtn" class="ctrl-btn text-btn" data-i18n-title="speed">1x</button>
+                  <div id="vSpeedMenu" class="glass-menu hidden"></div>
+                </div>
+                <button id="vAspectBtn" class="ctrl-btn" title="Aspect">
+                  <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M7 9h2v2M17 15h-2v-2"/></svg>
+                </button>
+                <button id="vScreenshotBtn" class="ctrl-btn" data-i18n-title="screenshot">
+                  <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/><circle cx="12" cy="13" r="4"/></svg>
+                </button>
+                <button id="vPipBtn" class="ctrl-btn" title="Picture-in-Picture">
+                  <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="2" y="4" width="20" height="16" rx="2"/><rect x="12" y="11" width="8" height="6" rx="1" fill="currentColor"/></svg>
+                </button>
+                <button id="vFullscreenBtn" class="ctrl-btn" data-i18n-title="fullscreen">
+                  <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.8"><polyline points="15 3 21 3 21 9"/><polyline points="9 21 3 21 3 15"/><line x1="21" y1="3" x2="14" y2="10"/><line x1="3" y1="21" x2="10" y2="14"/></svg>
+                </button>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- Image Viewer View -->
+        <section id="imageView" class="view image-view hidden">
+          <div id="imgCanvas" class="img-canvas">
+            <img id="imgEl" draggable="false" alt="" />
+          </div>
+
+          <button id="imgPrevBtn" class="side-nav-btn left" title="Previous">
+            <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2"><polyline points="15 18 9 12 15 6"/></svg>
+          </button>
+          <button id="imgNextBtn" class="side-nav-btn right" title="Next">
+            <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2"><polyline points="9 18 15 12 9 6"/></svg>
+          </button>
+
+          <div class="image-toolbar">
+            <button id="imgZoomOut" class="ctrl-btn" title="Zoom Out">−</button>
+            <button id="imgZoomPct" class="ctrl-btn text-btn" data-i18n-title="fitScreen">100%</button>
+            <button id="imgZoomIn" class="ctrl-btn" title="Zoom In">+</button>
+            <span class="tb-sep"></span>
+            <button id="imgFit" class="ctrl-btn" data-i18n-title="fitScreen">
+              <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/></svg>
+            </button>
+            <button id="imgOneToOne" class="ctrl-btn text-btn" data-i18n-title="actualSize">1:1</button>
+            <span class="tb-sep"></span>
+            <button id="imgRotL" class="ctrl-btn" data-i18n-title="rotateLeft">
+              <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M2.5 2v6h6"/><path d="M2.66 15.57a10 10 0 1 0 .57-8.38"/></svg>
+            </button>
+            <button id="imgRotR" class="ctrl-btn" data-i18n-title="rotateRight">
+              <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M21.5 2v6h-6"/><path d="M21.34 15.57a10 10 0 1 1-.57-8.38"/></svg>
+            </button>
+            <button id="imgFlipH" class="ctrl-btn" data-i18n-title="flipH">⇄</button>
+            <button id="imgFlipV" class="ctrl-btn" data-i18n-title="flipV">⇅</button>
+            <span class="tb-sep"></span>
+            <button id="imgSlideshow" class="ctrl-btn" data-i18n-title="slideshow">
+              <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.8"><polygon points="6 4 20 12 6 20 6 4"/></svg>
+            </button>
+            <div class="popover-anchor">
+              <button id="imgFilterBtn" class="ctrl-btn" data-i18n-title="filters">
+                <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="3"/><path d="M12 2v4M12 18v4M4.93 4.93l2.83 2.83M16.24 16.24l2.83 2.83M2 12h4M18 12h4M4.93 19.07l2.83-2.83M16.24 7.76l2.83-2.83"/></svg>
+              </button>
+              <div id="imgFilterMenu" class="glass-menu filter-menu hidden">
+                <div class="slider-row">
+                  <label data-i18n="brightness">Yorug‘lik</label>
+                  <input id="fBright" type="range" min="30" max="200" value="100" />
+                </div>
+                <div class="slider-row">
+                  <label data-i18n="contrast">Kontrast</label>
+                  <input id="fContrast" type="range" min="30" max="200" value="100" />
+                </div>
+                <div class="slider-row">
+                  <label data-i18n="saturation">Rang to‘yinganligi</label>
+                  <input id="fSat" type="range" min="0" max="200" value="100" />
+                </div>
+                <div class="slider-row">
+                  <label data-i18n="grayscale">Oq-qora</label>
+                  <input id="fGray" type="range" min="0" max="100" value="0" />
+                </div>
+                <button id="fReset" class="small-btn" data-i18n="reset">Tiklash</button>
+              </div>
+            </div>
+            <button id="imgFullscreenBtn" class="ctrl-btn" data-i18n-title="fullscreen">
+              <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.8"><polyline points="15 3 21 3 21 9"/><polyline points="9 21 3 21 3 15"/><line x1="21" y1="3" x2="14" y2="10"/><line x1="3" y1="21" x2="10" y2="14"/></svg>
+            </button>
+          </div>
+
+          <div id="imgFilmstrip" class="filmstrip hidden"></div>
+        </section>
+
+        <!-- Pro Minimal Music / Audio Player View -->
+        <section id="audioView" class="view audio-view hidden">
+          <audio id="audioEl" crossorigin="anonymous"></audio>
+
+          <div class="audio-stage">
+            <div class="audio-hero">
+              <div id="vinylWrap" class="art-frame">
+                <div id="albumArtBox" class="album-art">
+                  <img id="albumArtImg" class="hidden" alt="" />
+                  <div id="albumArtFallback" class="album-art-fallback">
+                    <img src="./assets/logo.png" alt="UniPlay" class="fallback-logo" />
+                  </div>
+                </div>
+              </div>
+
+              <div class="audio-meta">
+                <div id="audioTechBadges" class="audio-badges"></div>
+                <div id="audioTrackTitle" class="audio-title">-</div>
+                <div id="audioTrackArtist" class="audio-artist">-</div>
+                <div id="audioTrackAlbum" class="audio-album"></div>
+              </div>
+            </div>
+
+            <!-- Minimal Studio Frequency Meter -->
+            <div class="visualizer-card">
+              <canvas id="visualizerCanvas" width="840" height="120"></canvas>
+              <div class="viz-actions">
+                <button id="vizModeBtn" class="mini-pill" data-i18n="visualizer">Vizualizator</button>
+                <button id="eqToggleBtn" class="mini-pill" data-i18n="equalizer">Ekvalayzer</button>
+              </div>
+            </div>
+
+            <!-- 5-Band Equalizer Panel -->
+            <div id="eqPanel" class="eq-panel hidden">
+              <div class="eq-presets">
+                <button class="eq-preset active" data-preset="flat">Flat</button>
+                <button class="eq-preset" data-preset="bass">Bass Boost</button>
+                <button class="eq-preset" data-preset="pop">Pop</button>
+                <button class="eq-preset" data-preset="rock">Rock</button>
+                <button class="eq-preset" data-preset="vocal">Vocal</button>
+                <button class="eq-preset" data-preset="electronic">Electronic</button>
+              </div>
+              <div class="eq-bands">
+                <div class="eq-band">
+                  <input type="range" min="-12" max="12" value="0" step="0.5" data-band="0" class="eq-slider" />
+                  <span>60Hz</span>
+                </div>
+                <div class="eq-band">
+                  <input type="range" min="-12" max="12" value="0" step="0.5" data-band="1" class="eq-slider" />
+                  <span>230Hz</span>
+                </div>
+                <div class="eq-band">
+                  <input type="range" min="-12" max="12" value="0" step="0.5" data-band="2" class="eq-slider" />
+                  <span>910Hz</span>
+                </div>
+                <div class="eq-band">
+                  <input type="range" min="-12" max="12" value="0" step="0.5" data-band="3" class="eq-slider" />
+                  <span>3.6kHz</span>
+                </div>
+                <div class="eq-band">
+                  <input type="range" min="-12" max="12" value="0" step="0.5" data-band="4" class="eq-slider" />
+                  <span>14kHz</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Audio Controls Dock -->
+          <div class="media-hud audio-hud">
+            <div class="seek-row">
+              <span id="aTimeCur" class="time-label">0:00</span>
+              <div class="seek-wrap">
+                <div class="seek-track">
+                  <div id="aSeekFill" class="seek-fill"></div>
+                </div>
+                <input id="aSeek" type="range" min="0" max="1000" value="0" step="1" class="seek-input" />
+              </div>
+              <span id="aTimeDur" class="time-label">0:00</span>
+            </div>
+
+            <div class="controls-row">
+              <div class="controls-left">
+                <button id="aShuffle" class="ctrl-btn" data-i18n-title="shuffle">
+                  <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.8"><polyline points="16 3 21 3 21 8"/><line x1="4" y1="20" x2="21" y2="3"/><polyline points="21 16 21 21 16 21"/><line x1="15" y1="15" x2="21" y2="21"/><line x1="4" y1="4" x2="9" y2="9"/></svg>
+                </button>
+                <button id="aPrev" class="ctrl-btn">
+                  <svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor"><path d="M6 6h2v12H6zm3.5 6l8.5 6V6z"/></svg>
+                </button>
+                <button id="aPlay" class="ctrl-btn play-main">
+                  <svg id="aPlayIcon" viewBox="0 0 24 24" width="17" height="17" fill="currentColor"><path d="M8 5v14l11-7z"/></svg>
+                </button>
+                <button id="aNext" class="ctrl-btn">
+                  <svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor"><path d="M6 18l8.5-6L6 6v12zM16 6v12h2V6h-2z"/></svg>
+                </button>
+                <button id="aRepeat" class="ctrl-btn" data-i18n-title="repeatOff">
+                  <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.8"><polyline points="17 1 21 5 17 9"/><path d="M3 11V9a4 4 0 0 1 4-4h14"/><polyline points="7 23 3 19 7 15"/><path d="M21 13v2a4 4 0 0 1-4 4H3"/></svg>
+                </button>
+              </div>
+
+              <div class="controls-right">
+                <div class="popover-anchor">
+                  <button id="aSpeedBtn" class="ctrl-btn text-btn">1x</button>
+                  <div id="aSpeedMenu" class="glass-menu hidden"></div>
+                </div>
+                <div class="vol-group">
+                  <button id="aMute" class="ctrl-btn">
+                    <svg id="aVolIcon" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14"/></svg>
+                  </button>
+                  <input id="aVol" type="range" min="0" max="200" value="100" class="vol-slider" />
+                  <span id="aVolPct" class="vol-pct">100%</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- Loading Overlay -->
+        <div id="loadingOverlay" class="loading-overlay hidden">
+          <div class="spinner"></div>
+          <span id="loadingText" data-i18n="loadingMedia">Yuklanmoqda...</span>
+        </div>
+
+        <!-- Minimal Toast Notification -->
+        <div id="toast" class="toast hidden"></div>
+      </main>
+
+      <!-- Minimal Obsidian Playlist Sidebar -->
+      <aside id="playlistSidebar" class="sidebar">
+        <div class="sidebar-header">
+          <div class="sidebar-title">
+            <span data-i18n="playlist">Pleylist</span>
+            <span id="playlistCount" class="count-badge">0</span>
+          </div>
+          <div class="sidebar-actions">
+            <button id="plAddBtn" class="mini-btn" data-i18n="addFiles">Qo‘shish</button>
+            <button id="plClearBtn" class="mini-btn danger" data-i18n="clearPlaylist">Tozalash</button>
+          </div>
+        </div>
+
+        <div class="sidebar-search">
+          <input id="playlistSearch" type="text" data-i18n-placeholder="searchPlaceholder" placeholder="Qidirish..." />
+        </div>
+
+        <div class="filter-tabs">
+          <button class="filter-tab active" data-filter="all" data-i18n="filterAll">Hammasi</button>
+          <button class="filter-tab" data-filter="video" data-i18n="filterVideo">Video</button>
+          <button class="filter-tab" data-filter="image" data-i18n="filterImage">Rasm</button>
+          <button class="filter-tab" data-filter="audio" data-i18n="filterAudio">Musiqa</button>
+        </div>
+
+        <div id="playlistItems" class="playlist-items"></div>
+      </aside>
+    </div>
+
+    <!-- Drag & Drop Overlay -->
+    <div id="dropOverlay" class="drop-overlay hidden">
+      <div class="drop-box">
+        <img src="./assets/logo.png" alt="UniPlay" class="drop-logo" />
+        <p data-i18n="dropOverlay">Fayl yoki papkani shu yerga qo‘ying</p>
+      </div>
+    </div>
+
+    <!-- Media Info Modal -->
+    <div id="infoModal" class="modal-backdrop hidden">
+      <div class="modal-card">
+        <div class="modal-header">
+          <h3 data-i18n="mediaInfo">Fayl haqida</h3>
+          <button class="modal-close" data-close="infoModal">✕</button>
+        </div>
+        <div id="infoBody" class="modal-body info-grid"></div>
+        <div class="modal-footer">
+          <button id="btnRevealFolder" class="secondary-btn small" data-i18n="revealFolder">Papkada ko‘rsatish</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Keyboard Shortcuts Modal -->
+    <div id="shortcutsModal" class="modal-backdrop hidden">
+      <div class="modal-card">
+        <div class="modal-header">
+          <h3 data-i18n="shortcutsTitle">Klaviatura tugmalari</h3>
+          <button class="modal-close" data-close="shortcutsModal">✕</button>
+        </div>
+        <div class="modal-body shortcuts-list">
+          <div class="sc-row"><kbd>Space</kbd><span data-i18n="scPlayPause">Ijro / Pauza</span></div>
+          <div class="sc-row"><kbd>←</kbd> <kbd>→</kbd><span data-i18n="scSeek">5 soniya oldinga / orqaga</span></div>
+          <div class="sc-row"><kbd>↑</kbd> <kbd>↓</kbd><span data-i18n="scVolume">Ovoz balandligi</span></div>
+          <div class="sc-row"><kbd>M</kbd><span data-i18n="scMute">Ovozni o‘chirish</span></div>
+          <div class="sc-row"><kbd>F</kbd><span data-i18n="scFullscreen">To‘liq ekran</span></div>
+          <div class="sc-row"><kbd>L</kbd><span data-i18n="scPlaylist">Pleylistni ochish / yopish</span></div>
+          <div class="sc-row"><kbd>I</kbd><span data-i18n="scInfo">Fayl haqida ma’lumot</span></div>
+          <div class="sc-row"><kbd>+</kbd> <kbd>−</kbd><span data-i18n="scZoom">Rasmni kattalashtirish / kichiklashtirish</span></div>
+          <div class="sc-row"><kbd>R</kbd><span data-i18n="scRotate">Rasmni 90° burish</span></div>
+          <div class="sc-row"><kbd>S</kbd><span data-i18n="scScreenshot">Video kadrini skrinshot qilish</span></div>
+          <div class="sc-row"><kbd>Ctrl/Cmd</kbd>+<kbd>O</kbd><span data-i18n="scOpen">Fayl ochish</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="./i18n.js"></script>
+  <script src="./app.js"></script>
+</body>
+</html>

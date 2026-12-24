@@ -1,0 +1,122 @@
+name: Build UniPlay (Windows Inno Setup 6 + macOS Universal)
+
+on:
+  push:
+    branches: [ main, master ]
+    tags: [ 'v*' ]
+  workflow_dispatch:
+
+jobs:
+  build-windows:
+    name: Build Windows Installer (Inno Setup 6)
+    runs-on: windows-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Install dependencies
+        run: npm install
+
+      - name: Generate app icons
+        run: npm run icons
+
+      - name: Run universal media engine tests
+        run: npm run test:media
+
+      - name: Package unpacked Windows app
+        run: npm run build:win:dir
+
+      - name: Build official Inno Setup 6 installer
+        shell: powershell
+        run: |
+          $iscc = "C:\Program Files (x86)\Inno Setup 6\ISCC.exe"
+          if (-not (Test-Path $iscc)) {
+            choco install innosetup -y --no-progress
+          }
+          & $iscc "build\installer.iss"
+          if (-not (Test-Path "dist\UniPlay-Setup.exe")) {
+            throw "dist\UniPlay-Setup.exe was not generated!"
+          }
+
+      - name: Upload Windows Inno Setup artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: UniPlay-Windows
+          path: dist/UniPlay-Setup.exe
+
+  build-macos:
+    name: Build macOS Universal (.dmg)
+    runs-on: macos-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Install dependencies
+        run: npm install
+
+      - name: Prepare Universal (arm64 + x64) FFmpeg & FFprobe binaries
+        run: node scripts/prepare-mac-universal.js
+
+      - name: Generate app icons
+        run: npm run icons
+
+      - name: Run universal media engine tests
+        run: npm run test:media
+
+      - name: Build Universal macOS .dmg
+        run: npx electron-builder --mac
+
+      - name: Verify Universal DMG output
+        run: |
+          ls -lh dist/
+          test -f dist/UniPlay-macOS.dmg
+
+      - name: Upload macOS Universal DMG artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: UniPlay-macOS
+          path: dist/UniPlay-macOS.dmg
+
+  release:
+    name: Publish GitHub Release
+    needs: [ build-windows, build-macos ]
+    if: startsWith(github.ref, 'refs/tags/v')
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - name: Download Windows artifact
+        uses: actions/download-artifact@v4
+        with:
+          name: UniPlay-Windows
+          path: release-files
+
+      - name: Download macOS artifact
+        uses: actions/download-artifact@v4
+        with:
+          name: UniPlay-macOS
+          path: release-files
+
+      - name: Create GitHub Release
+        uses: softprops/action-gh-release@v2
+        with:
+          name: UniPlay ${{ github.ref_name }}
+          body: |
+            **UniPlay** (Windows va macOS uchun universal media player)
+
+            Istalgan video, rasm va musiqa fayllarini alohida kodek o‘rnatmasdan, minimal qora interfeysda oching.
+
+            ### Yuklab olish
+            - **Windows 10 / 11 (Inno Setup 6 o‘rnatuvchi)**: `UniPlay-Setup.exe`
+            - **macOS (Apple Silicon M1/M2/M3/M4 va Intel Universal)**: `UniPlay-macOS.dmg`
+          files: release-files/*

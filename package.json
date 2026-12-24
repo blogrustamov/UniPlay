@@ -1,0 +1,112 @@
+{
+  "name": "uniplay",
+  "productName": "UniPlay",
+  "version": "1.0.0",
+  "description": "UniPlay: Universal Media Player for Video, Images, and Music (Windows & macOS)",
+  "main": "src/main/main.js",
+  "author": "blogrustamov",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/blogrustamov/UniPlay.git"
+  },
+  "scripts": {
+    "start": "electron .",
+    "dev": "electron . --dev",
+    "icons": "node scripts/generate-icons.js",
+    "build:win": "electron-builder --win",
+    "build:win:dir": "electron-builder --win dir",
+    "build:mac": "node scripts/prepare-mac-universal.js && electron-builder --mac",
+    "test:media": "node scripts/test-media-engine.js"
+  },
+  "dependencies": {
+    "ffmpeg-static": "^5.2.0",
+    "ffprobe-static": "^3.1.0"
+  },
+  "devDependencies": {
+    "electron": "^35.1.5",
+    "electron-builder": "^26.0.12",
+    "png-to-ico": "^2.1.8"
+  },
+  "build": {
+    "appId": "com.blogrustamov.uniplay",
+    "productName": "UniPlay",
+    "copyright": "Copyright © 2026 blogrustamov",
+    "directories": {
+      "output": "dist",
+      "buildResources": "assets"
+    },
+    "files": [
+      "src/**/*",
+      "assets/**/*",
+      "package.json",
+      "!assets/icon-1024.png",
+      "!assets/icon-256.png",
+      "!assets/icon-128.png"
+    ],
+    "asar": true,
+    "asarUnpack": [
+      "node_modules/ffmpeg-static/**/*",
+      "node_modules/ffprobe-static/**/*"
+    ],
+    "fileAssociations": [
+      {
+        "ext": ["mp4", "m4v", "mkv", "avi", "mov", "wmv", "flv", "webm", "ogv", "ts", "m2ts", "mts", "mpg", "mpeg", "3gp", "vob", "asf", "rmvb", "divx"],
+        "name": "Video File",
+        "description": "Video media file",
+        "role": "Viewer"
+      },
+      {
+        "ext": ["jpg", "jpeg", "png", "gif", "webp", "bmp", "svg", "ico", "avif", "heic", "heif", "tif", "tiff", "tga", "psd", "dng", "jp2"],
+        "name": "Image File",
+        "description": "Image media file",
+        "role": "Viewer"
+      },
+      {
+        "ext": ["mp3", "wav", "flac", "aac", "m4a", "ogg", "oga", "opus", "wma", "aiff", "aif", "alac", "ape", "ac3", "dts", "amr", "wv", "mka"],
+        "name": "Audio File",
+        "description": "Audio media file",
+        "role": "Viewer"
+      }
+    ],
+    "win": {
+      "target": [
+        {
+          "target": "dir",
+          "arch": ["x64"]
+        }
+      ],
+      "icon": "assets/icon.ico"
+    },
+    "mac": {
+      "category": "public.app-category.video",
+      "target": [
+        {
+          "target": "dmg",
+          "arch": ["universal"]
+        }
+      ],
+      "icon": "assets/icon.icns",
+      "darkModeSupport": true,
+      "hardenedRuntime": false,
+      "gatekeeperAssess": false,
+      "identity": null,
+      "artifactName": "UniPlay-macOS.${ext}"
+    },
+    "dmg": {
+      "title": "UniPlay",
+      "contents": [
+        {
+          "x": 130,
+          "y": 220
+        },
+        {
+          "x": 410,
+          "y": 220,
+          "type": "link",
+          "path": "/Applications"
+        }
+      ]
+    }
+  }
+}
